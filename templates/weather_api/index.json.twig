@@ -1,0 +1,16 @@
+{
+    "city": "{{ city }}",
+    "country": "{{ country }}",
+    "measurements": [
+        {% for measurement in measurements %}
+        {
+            "date": "{{ measurement.date|date('Y-m-d')|raw }}",
+            "celsius": "{{ measurement.temperature }}",
+            "fahrenheit": "{{ measurement.fahrenheit }}",
+            "atmospheric_pressure": "{{ measurement.atmosphericPressure }}",
+            "cloudiness": "{{ measurement.cloudiness }}",
+            "chance_of_rain": "{{ measurement.chanceOfRain }}"
+        }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
